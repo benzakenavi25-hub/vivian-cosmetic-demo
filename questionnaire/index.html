@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vivian Cosmetic · שאלון לאתר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Heebo:wght@200;300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plaster:#F6F2EE; --plaster-2:#EFE9E3; --paper:#D9D0C3; --oak:#CDB08A; --steel:#A9ABAE;
+    --ink:#161514; --ink-soft:#5E5953;
+    --steel-grad:linear-gradient(90deg,#8E9094,#D9DADC 45%,#9FA1A5 70%,#C9CACD);
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--plaster);color:var(--ink)}
+  body{font:300 16px/1.6 "Heebo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100svh;
+    background:radial-gradient(120% 80% at 80% 0%,#fff 0%,rgba(255,255,255,0) 60%),radial-gradient(90% 70% at 0% 100%,var(--plaster-2) 0%,rgba(239,233,227,0) 70%),var(--plaster)}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:620px;margin:0 auto;padding:28px 20px calc(120px + env(safe-area-inset-bottom))}
+  header{text-align:center;margin-bottom:26px}
+  .logo{font:300 30px/1 "Cormorant Garamond",serif;letter-spacing:.14em;direction:ltr}
+  .sub{font:400 10px/1 "Jost",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px;direction:ltr}
+  .rule{width:42px;height:1px;background:var(--steel-grad);margin:16px auto 0}
+  .bar{position:sticky;top:0;z-index:5;background:rgba(246,242,238,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:12px 0 10px;margin:0 -20px 8px;padding-inline:20px}
+  .bar-top{display:flex;justify-content:space-between;align-items:baseline;font:400 10px/1 "Jost",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);direction:ltr}
+  .track{height:1px;background:rgba(169,171,174,.45);margin-top:10px;position:relative;overflow:hidden}
+  .fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);transition:width .4s var(--ease)}
+  .step{display:none;animation:in .35s var(--ease)}
+  .step.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h1{font:200 clamp(30px,8vw,40px)/1.15 "Heebo",sans-serif;margin:18px 0 6px;text-align:center}
+  .lead{text-align:center;color:var(--ink-soft);margin:0 0 26px}
+  .q{padding:22px 0;border-top:1px solid rgba(169,171,174,.45)}
+  .q:first-of-type{border-top:0}
+  .q-t{font:300 18px/1.4 "Heebo",sans-serif;margin:0 0 4px}
+  .q-h{font-size:13px;color:var(--ink-soft);margin:0 0 12px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .opt{border:1px solid rgba(22,21,20,.22);border-radius:999px;padding:10px 16px;font-size:15px;line-height:1.2;background:rgba(255,255,255,.35);transition:background .15s,color .15s,border-color .15s}
+  .opt:active{transform:scale(.98)}
+  .opt.sel{background:var(--ink);color:var(--plaster);border-color:var(--ink)}
+  .opt.multi::before{content:"";display:inline-block;width:8px;height:8px;border:1px solid currentColor;border-radius:2px;margin-left:8px;vertical-align:1px}
+  .opt.multi.sel::before{background:currentColor}
+  input.txt,textarea.txt{width:100%;margin-top:10px;font:300 16px/1.5 "Heebo",sans-serif;color:var(--ink);background:rgba(255,255,255,.5);border:1px solid rgba(22,21,20,.18);border-radius:10px;padding:11px 14px;outline:none}
+  input.txt:focus,textarea.txt:focus{border-color:var(--ink)}
+  textarea.txt{min-height:74px;resize:vertical}
+  .other{display:none}
+  .other.on{display:block}
+  .shade{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;margin-top:10px}
+  .sw{width:44px;height:58px;border-radius:999px 999px 3px 3px;border:1px solid rgba(22,21,20,.15)}
+  .shade .nm{font:300 18px/1 "Cormorant Garamond",serif;direction:ltr;text-align:right}
+  .shade input.txt{margin-top:6px}
+  .check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed rgba(169,171,174,.6)}
+  .check:last-child{border-bottom:0}
+  .box{flex:0 0 22px;height:22px;border:1px solid rgba(22,21,20,.4);border-radius:4px;display:grid;place-items:center;margin-top:2px;transition:background .15s}
+  .check.sel .box{background:var(--ink);border-color:var(--ink)}
+  .check.sel .box::after{content:"";width:9px;height:5px;border:solid var(--plaster);border-width:0 0 1.5px 1.5px;transform:rotate(-45deg) translate(1px,-1px)}
+  .check b{font-weight:400}
+  .check small{display:block;color:var(--ink-soft);font-size:13px}
+  .nav{position:fixed;inset:auto 0 0 0;z-index:6;background:linear-gradient(180deg,rgba(246,242,238,0),var(--plaster) 35%);padding:26px 20px calc(16px + env(safe-area-inset-bottom))}
+  .nav-in{max-width:620px;margin:0 auto;display:flex;gap:10px}
+  .btn{flex:1;border-radius:999px;padding:15px 18px;font:400 15px/1 "Heebo",sans-serif;text-align:center}
+  .btn-main{background:var(--ink);color:var(--plaster)}
+  .btn-ghost{flex:0 0 auto;border:1px solid rgba(22,21,20,.25)}
+  .btn:active{transform:scale(.985)}
+  .hide{display:none!important}
+  .done{text-align:center;padding-top:20px}
+  .mono{width:64px;height:64px;margin:10px auto 18px;border:1px solid var(--steel);border-radius:50%;display:grid;place-items:center;font:300 30px/1 "Cormorant Garamond",serif}
+  .note{font-size:13px;color:var(--ink-soft);text-align:center;margin-top:14px}
+  .skip{display:block;margin:10px auto 0;font-size:13px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">VIVIAN</div>
+    <div class="sub">Website questionnaire</div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="bar"><div class="bar-top"><span id="secName"></span><span id="secNum"></span></div><div class="track"><div class="fill" id="fill"></div></div></div>
+
+  <main id="steps"></main>
+</div>
+
+<div class="nav"><div class="nav-in">
+  <button class="btn btn-ghost" id="back" type="button">→ חזרה</button>
+  <button class="btn btn-main" id="next" type="button">הבא ←</button>
+</div></div>
+
+<script>
+/* ===== Settings ===== */
+// Avi's WhatsApp number, international format without "+" or "-" (e.g. 972501234567). Leave empty to let the sender pick a chat.
+var AVI_PHONE = "972532415558";
+
+/* ===== Questions =====
+   type: one (single choice) · multi · text · shades · checklist
+   other: true adds an "אחר" option with a free-text field */
+var SECTIONS = [
+  { en: "Welcome", intro: true,
+    title: "ויוויאן, כמה דקות וסיימנו",
+    lead: "רוב השאלות הן לחיצה אחת. מה שלא רלוונטי, אפשר לדלג. בסוף התשובות נשלחות אליי בוואטסאפ, ואני מכניס הכל לאתר." },
+
+  { en: "Design", title: "העיצוב", lead: "רק כדי לדייק. האתר כבר בנוי סביבך.", qs: [
+    { id: "d_feel", t: "איך האתר מרגיש לך?", type: "one", other: true, o: ["בדיוק אני", "יפה, צריך כמה שינויים קטנים", "רוצה לשנות כיוון"] },
+    { id: "d_love", t: "מה הכי אהבת? (אפשר כמה)", type: "multi", o: ["הדף הראשי", "רשימת הטיפולים", "לפני ואחרי", "השאלון ללקוחות", "ההמלצות", "שאלות נפוצות", "קביעת תור"] },
+    { id: "d_change", t: "יש משהו שהיית משנה?", type: "multi", other: true, o: ["שום דבר", "הדף הראשי", "רשימת הטיפולים", "לפני ואחרי", "השאלון ללקוחות", "ההמלצות", "שאלות נפוצות"] },
+    { id: "d_colors", t: "הצבעים", type: "one", other: true, o: ["להשאיר ככה", "יותר עדין ובהיר", "יותר יוקרתי וכהה"] },
+    { id: "d_text", t: "הטקסטים", type: "one", other: true, o: ["הטון מתאים", "יותר אישי, כמו שאני מדברת", "יותר קצר"] }
+  ]},
+
+  { en: "Details", title: "פרטי העסק", lead: "בדקתי מה שמופיע היום. רק תאשרי או תתקני.", qs: [
+    { id: "hours", t: "שעות הפתיחה: א׳, ג׳–ה׳ 09:00–19:00 · ו׳ 08:30–15:00", type: "one", other: true, otherLabel: "צריך לתקן", o: ["נכון"] },
+    { id: "address", t: "כתובת: סוקולוב 13, הרצליה (כניסה משמאל בפאסאז׳)", type: "one", other: true, otherLabel: "צריך לתקן", o: ["נכון"] },
+    { id: "phone", t: "טלפון ווואטסאפ: 052-2892431", type: "one", other: true, otherLabel: "מספר אחר", o: ["נכון"] },
+    { id: "email", t: "מייל: info@vcosmetic.co.il", type: "one", other: true, otherLabel: "מייל אחר", o: ["נכון ופעיל", "לא להציג מייל"] },
+    { id: "promo", t: "המבצע \"מתיחת פנים ל-5 שנים ללא ניתוח, 50% הנחה\"", type: "one", other: true, otherLabel: "מבצע אחר", o: ["עדיין בתוקף", "להוריד"] },
+    { id: "gift", t: "שובר מתנה באתר?", type: "one", o: ["כן, יש לי שוברים", "לא"] },
+    { id: "google", t: "יש לך דף עסק בגוגל עם ביקורות?", type: "one", other: true, otherLabel: "הנה הקישור", o: ["כן, אשלח קישור בוואטסאפ", "לא יודעת", "אין"] }
+  ]},
+
+  { en: "Treatments", title: "הטיפולים", qs: [
+    { id: "t_show", t: "אילו טיפולים להציג באתר? (אפשר כמה)", type: "multi", other: true, o: ["טיפולי פנים", "טיפול באקנה", "מזותרפיה", "הורדת כתמים", "אנטי-אייג׳ינג", "פילינג", "טיפול באזור העיניים", "פלזמה", "הסרת שיער", "ציפורניים"] },
+    { id: "t_star", t: "איזה טיפול הכי חשוב לך שיביא לקוחות חדשות?", type: "one", other: true, o: ["אקנה", "אנטי-אייג׳ינג", "מתיחת פנים", "הורדת כתמים"] },
+    { id: "t_prices", t: "להציג מחירים באתר?", type: "one", o: ["כן, אשלח מחירון", "רק \"החל מ-\"", "בלי מחירים, רק בוואטסאפ"] },
+    { id: "t_dur", t: "משך הטיפולים", type: "one", o: ["אשלח רשימה בוואטסאפ", "לא להציג משך"] },
+    { id: "t_plasma", t: "משפט קצר על טיפול הפלזמה (לא חובה)", type: "text", ph: "במילים שלך, איך היית מסבירה ללקוחה" },
+    { id: "ba", t: "יש לך תמונות לפני ואחרי באישור לקוחות?", type: "one", o: ["כן, אשלח", "יש כמה", "אין, להוריד את החלק הזה"] }
+  ]},
+
+  { en: "Website", title: "האתר הקיים", lead: "כדי לחבר את האתר החדש לכתובת vcosmetic.co.il.", qs: [
+    { id: "dom", t: "מי מטפל היום באתר ובכתובת?", type: "one", other: true, otherLabel: "שם וטלפון", o: ["אני", "מישהו שבנה לי את האתר", "לא יודעת"] }
+  ]},
+
+  { en: "Last step", title: "מה עוד חסר", lead: "את אלה פשוט תשלחי לי בוואטסאפ כשנוח לך. סמני מה כבר יש לך.", qs: [
+    { id: "assets", t: "", type: "checklist", o: [
+      ["תמונה שלך", "בקליניקה, באור טבעי. תחליף את תמונת הדמו בדף הראשי"],
+      ["2–4 תמונות של הקליניקה", "חדר הטיפולים, הכניסה, פינות יפות"],
+      ["תמונה לכל טיפול", "גם מהטלפון זה מעולה"],
+      ["לפני ואחרי", "רק באישור הלקוחה, באותה זווית ותאורה"],
+      ["הלוגו", "אם יש קובץ"],
+      ["מחירון", "אפשר צילום מסך"]] },
+    { id: "notes", t: "משהו נוסף שחשוב לך שיהיה באתר?", type: "text", ph: "לא חובה" }
+  ]}
+];
+
+
+/* ===== State (draft kept on this device only) ===== */
+var KEY = "vivian-q-v1", A = {};
+try { A = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { A = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {} }
+
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+/* ===== Render ===== */
+var stepsEl = document.getElementById("steps"), steps = [];
+SECTIONS.forEach(function (s, si) {
+  var st = el("section", "step");
+  st.appendChild(el("h1", "", esc(s.title)));
+  if (s.lead) st.appendChild(el("p", "lead", esc(s.lead)));
+  (s.qs || []).forEach(function (q) { st.appendChild(renderQ(q)); });
+  stepsEl.appendChild(st); steps.push(st);
+});
+var doneEl = el("section", "step done");
+doneEl.innerHTML = '<div class="mono">V</div><h1>תודה ויוויאן</h1><p class="lead">לחיצה אחת שולחת לי את כל התשובות בוואטסאפ.</p>' +
+  '<button class="btn btn-main" id="send" type="button" style="width:100%">שליחה בוואטסאפ</button>' +
+  '<button class="skip" id="copy" type="button">או להעתיק את התשובות</button><p class="note" id="copied"></p>';
+stepsEl.appendChild(doneEl); steps.push(doneEl);
+
+function renderQ(q) {
+  var w = el("div", "q");
+  if (q.t) w.appendChild(el("p", "q-t", esc(q.t)));
+  if (q.h) w.appendChild(el("p", "q-h", esc(q.h)));
+
+  if (q.type === "one" || q.type === "multi") {
+    var cur = A[q.id] || (q.type === "multi" ? { v: [] } : { v: null });
+    if (q.type === "multi" && !Array.isArray(cur.v)) cur.v = [];
+    var opts = el("div", "opts"), other = null;
+    var list = q.o.slice(); if (q.other) list.push("__other");
+    list.forEach(function (o) {
+      var b = el("button", "opt" + (q.type === "multi" ? " multi" : ""), o === "__other" ? esc(q.otherLabel || "אחר") : esc(o));
+      b.type = "button"; b.dataset.v = o;
+      var isSel = q.type === "multi" ? cur.v.indexOf(o) >= 0 : cur.v === o;
+      if (isSel) b.classList.add("sel");
+      b.addEventListener("click", function () {
+        if (q.type === "one") {
+          cur.v = cur.v === o ? null : o;
+          opts.querySelectorAll(".opt").forEach(function (x) { x.classList.toggle("sel", x.dataset.v === cur.v); });
+        } else {
+          var i = cur.v.indexOf(o); if (i >= 0) cur.v.splice(i, 1); else cur.v.push(o);
+          b.classList.toggle("sel", i < 0);
+        }
+        if (other) {
+          var on = q.type === "one" ? cur.v === "__other" : cur.v.indexOf("__other") >= 0;
+          other.classList.toggle("on", on); if (on) other.focus();
+        }
+        A[q.id] = cur; save();
+      });
+      opts.appendChild(b);
+    });
+    w.appendChild(opts);
+    if (q.other) {
+      other = el("input", "txt other"); other.type = "text"; other.placeholder = "כתוב כאן…"; other.value = cur.other || "";
+      var on = q.type === "one" ? cur.v === "__other" : cur.v.indexOf("__other") >= 0;
+      if (on) other.classList.add("on");
+      other.addEventListener("input", function () { cur.other = other.value; A[q.id] = cur; save(); });
+      w.appendChild(other);
+    }
+  } else if (q.type === "text") {
+    var t = el("textarea", "txt"); t.placeholder = q.ph || ""; t.value = (A[q.id] && A[q.id].v) || "";
+    t.addEventListener("input", function () { A[q.id] = { v: t.value }; save(); });
+    w.appendChild(t);
+  } else if (q.type === "shades") {
+    var vals = (A[q.id] && A[q.id].v) || {};
+    q.o.forEach(function (s) {
+      var row = el("div", "shade");
+      row.innerHTML = '<div class="sw" style="background:linear-gradient(180deg,' + s[2] + "," + s[1] + ')"></div><div><div class="nm">' + esc(s[0]) + "</div></div>";
+      var inp = el("input", "txt"); inp.type = "text"; inp.placeholder = "משפט קצר (לא חובה)"; inp.value = vals[s[0]] || "";
+      inp.addEventListener("input", function () { vals[s[0]] = inp.value; A[q.id] = { v: vals }; save(); });
+      row.lastChild.appendChild(inp);
+      w.appendChild(row);
+    });
+  } else if (q.type === "checklist") {
+    var have = (A[q.id] && A[q.id].v) || [];
+    q.o.forEach(function (c) {
+      var r = el("button", "check" + (have.indexOf(c[0]) >= 0 ? " sel" : ""), '<span class="box"></span><span><b>' + esc(c[0]) + "</b><small>" + esc(c[1]) + "</small></span>");
+      r.type = "button"; r.style.width = "100%"; r.style.textAlign = "right";
+      r.addEventListener("click", function () {
+        var i = have.indexOf(c[0]); if (i >= 0) have.splice(i, 1); else have.push(c[0]);
+        r.classList.toggle("sel", i < 0); A[q.id] = { v: have }; save();
+      });
+      w.appendChild(r);
+    });
+  }
+  return w;
+}
+
+/* ===== Navigation ===== */
+var idx = 0, backB = document.getElementById("back"), nextB = document.getElementById("next");
+function show(i) {
+  idx = Math.max(0, Math.min(steps.length - 1, i));
+  steps.forEach(function (s, j) { s.classList.toggle("on", j === idx); });
+  var last = idx === steps.length - 1, total = SECTIONS.length;
+  document.getElementById("secName").textContent = last ? "Done" : SECTIONS[idx].en;
+  document.getElementById("secNum").textContent = (last ? total : idx + 1) + " / " + total;
+  document.getElementById("fill").style.width = (last ? 100 : (idx / (total - 1)) * 100) + "%";
+  backB.classList.toggle("hide", idx === 0);
+  nextB.classList.toggle("hide", last);
+  nextB.textContent = idx === 0 ? "בוא נתחיל ←" : idx === steps.length - 2 ? "סיום ←" : "הבא ←";
+  window.scrollTo(0, 0);
+}
+backB.addEventListener("click", function () { show(idx - 1); });
+nextB.addEventListener("click", function () { show(idx + 1); });
+
+/* ===== Summary → WhatsApp ===== */
+function fmt(q) {
+  var a = A[q.id]; if (!a) return null;
+  if (q.type === "one") { if (!a.v) return null; return a.v === "__other" ? (a.other || "").trim() || null : a.v; }
+  if (q.type === "multi") {
+    var v = (a.v || []).filter(function (x) { return x !== "__other"; });
+    if ((a.v || []).indexOf("__other") >= 0 && (a.other || "").trim()) v.push(a.other.trim());
+    return v.length ? v.join(", ") : null;
+  }
+  if (q.type === "text") return (a.v || "").trim() || null;
+  if (q.type === "shades") {
+    var out = Object.keys(a.v || {}).filter(function (k) { return (a.v[k] || "").trim(); }).map(function (k) { return "  " + k + ": " + a.v[k].trim(); });
+    return out.length ? "\n" + out.join("\n") : null;
+  }
+  if (q.type === "checklist") return (a.v || []).length ? "יש לי: " + a.v.join(", ") : "עוד אין";
+  return null;
+}
+function summary() {
+  var lines = ["*שאלון לאתר · ויוויאן קוסמטיק*", ""];
+  SECTIONS.forEach(function (s) {
+    if (!s.qs) return;
+    var part = [];
+    s.qs.forEach(function (q) { var v = fmt(q); if (v) part.push("• " + (q.t || "חומרים") + ": " + v); });
+    if (part.length) { lines.push("*" + s.title + "*"); lines = lines.concat(part); lines.push(""); }
+  });
+  return lines.join("\n").trim();
+}
+document.getElementById("send").addEventListener("click", function () {
+  var url = "https://wa.me/" + (AVI_PHONE || "") + "?text=" + encodeURIComponent(summary());
+  window.location.href = url;
+});
+document.getElementById("copy").addEventListener("click", function () {
+  var t = summary(), msg = document.getElementById("copied");
+  var ok = function () { msg.textContent = "הועתק. אפשר להדביק בוואטסאפ."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { fallback(t); ok(); });
+  else { fallback(t); ok(); }
+});
+function fallback(t) { var ta = el("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); }
+
+show(0);
+</script>
+</body>
+</html>
